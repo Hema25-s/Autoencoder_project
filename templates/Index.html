@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Image Autoencoder</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #e3f2fd, #fce4ec);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .main-container {
+            max-width: 1100px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #1a237e;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .upload-box {
+            text-align: center;
+            padding: 30px;
+            background: #f5f7ff;
+            border: 2px dashed #7986cb;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        input[type="file"] {
+            padding: 12px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 12px 25px;
+            background: #3949ab;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #1a237e;
+            transform: scale(1.03);
+        }
+
+        .results {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .image-card {
+            flex: 1;
+            min-width: 280px;
+            max-width: 480px;
+            background: #fafafa;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .image-card h2 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .image-card img {
+            width: 100%;
+            height: auto;
+            max-height: 450px;
+            object-fit: contain;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #777;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            .main-container {
+                padding: 20px;
+            }
+
+            .image-card {
+                min-width: 100%;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="main-container">
+
+        <h1>Image Autoencoder Reconstruction</h1>
+
+        <p class="subtitle">
+            Upload an image to reconstruct it using a TensorFlow Autoencoder.
+        </p>
+
+        <!-- Image Upload Form -->
+        <div class="upload-box">
+
+            <form method="POST" enctype="multipart/form-data">
+
+                <input
+                    type="file"
+                    name="image"
+                    accept="image/*"
+                    required
+                >
+
+                <br>
+
+                <button type="submit">
+                    Upload & Reconstruct
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- Display Results -->
+        {% if original_image and generated_image %}
+
+        <div class="results">
+
+            <!-- Original Image -->
+            <div class="image-card">
+
+                <h2>Original Image</h2>
+
+                <img src="{{ original_image }}" alt="Original Image">
+
+            </div>
+
+            <!-- Reconstructed Image -->
+            <div class="image-card">
+
+                <h2>Reconstructed Image</h2>
+
+                <img src="{{ generated_image }}" alt="Reconstructed Image">
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+        <div class="footer">
+            Powered by Flask, TensorFlow & MLflow
+        </div>
+
+    </div>
+
+</body>
+</html>

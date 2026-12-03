@@ -3,7 +3,12 @@ import numpy as np
 
 from flask import Flask, render_template, request
 from werkzeug.utils import secure_filename
+import os
 
+os.environ["CUDA_VISIBLE_DEVICES"] = "-1"
+
+import tensorflow as tf
+import numpy as np
 import os
 import uuid
 
